@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IndiRemit - Official Remittance & Payments App | Powered by IndiCoin</title>
+    <meta name="description" content="IndiRemit: First India-focused crypto + UPI hybrid remittance system. Send money internationally, invest, get insurance, and build wealth with IndiCoin blockchain technology.">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Meta Tags for App -->
+    <meta name="theme-color" content="#0057FF">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="IndiRemit">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-logo">
+                <i class="fas fa-coins"></i>
+            </div>
+            <h2>IndiRemit</h2>
+            <p>Loading your financial future...</p>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Welcome to IndiRemit</h2>
+                <p>Sign in to access your account</p>
+            </div>
+            
+            <!-- Login Form -->
+            <div id="login-form" class="auth-form">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="Enter your email">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter your password">
+                    <i class="fas fa-eye password-toggle" onclick="togglePassword()"></i>
+                </div>
+                
+                <div class="form-options">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="remember-me">
+                        <span class="checkmark"></span>
+                        Remember me
+                    </label>
+                    <a href="#" class="forgot-password">Forgot Password?</a>
+                </div>
+                
+                <button class="btn btn-primary" onclick="handleLogin()">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Sign In
+                </button>
+                
+                <div class="divider">
+                    <span>or</span>
+                </div>
+                
+                <button class="btn btn-secondary" onclick="showOTPLogin()">
+                    <i class="fas fa-mobile-alt"></i>
+                    Sign in with OTP
+                </button>
+                
+                <p class="auth-link">
+                    Don't have an account? 
+                    <a href="#" onclick="showSignUp()">Create Account</a>
+                </p>
+            </div>
+            
+            <!-- OTP Login Form -->
+            <div id="otp-form" class="auth-form hidden">
+                <div class="form-group">
+                    <label for="phone">Mobile Number</label>
+                    <div class="phone-input">
+                        <span class="country-code">+91</span>
+                        <input type="tel" id="phone" placeholder="9876543210" maxlength="10">
+                    </div>
+                </div>
+                
+                <button class="btn btn-primary" onclick="sendOTP()">
+                    <i class="fas fa-sms"></i>
+                    Send OTP
+                </button>
+                
+                <div class="otp-input hidden" id="otp-input">
+                    <label>Enter 6-digit OTP</label>
+                    <div class="otp-fields">
+                        <input type="text" maxlength="1" class="otp-field">
+                        <input type="text" maxlength="1" class="otp-field">
+                        <input type="text" maxlength="1" class="otp-field">
+                        <input type="text" maxlength="1" class="otp-field">
+                        <input type="text" maxlength="1" class="otp-field">
+                        <input type="text" maxlength="1" class="otp-field">
+                    </div>
+                    <button class="btn btn-primary" onclick="verifyOTP()">
+                        Verify & Sign In
+                    </button>
+                </div>
+                
+                <p class="auth-link">
+                    <a href="#" onclick="showLogin()">Back to Email Login</a>
+                </p>
+            </div>
+            
+            <!-- Sign Up Form -->
+            <div id="signup-form" class="auth-form hidden">
+                <div class="form-group">
+                    <label for="signup-email">Email Address</label>
+                    <input type="email" id="signup-email" placeholder="Enter your email">
+                </div>
+                
+                <div class="form-group">
+                    <label for="signup-phone">Mobile Number</label>
+                    <div class="phone-input">
+                        <span class="country-code">+91</span>
+                        <input type="tel" id="signup-phone" placeholder="9876543210" maxlength="10">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="user-type">I am a</label>
+                    <select id="user-type">
+                        <option value="">Select your role</option>
+                        <option value="nri">NRI (Non-Resident Indian)</option>
+                        <option value="domestic">Domestic Sender</option>
+                        <option value="receiver">Family Receiver in India</option>
+                        <option value="merchant">Merchant/Agent</option>
+                    </select>
+                </div>
+                
+                <button class="btn btn-primary" onclick="handleSignUp()">
+                    <i class="fas fa-user-plus"></i>
+                    Create Account
+                </button>
+                
+                <p class="auth-link">
+                    Already have an account? 
+                    <a href="#" onclick="showLogin()">Sign In</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App Container -->
+    <div id="app" class="app-container hidden">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="header-left">
+                    <div class="logo">
+                        <i class="fas fa-coins"></i>
+                        <span>IndiRemit</span>
+                    </div>
+                    <div class="user-info">
+                        <span class="user-name" id="user-name">Welcome back!</span>
+                        <span class="user-type" id="user-type-badge">NRI</span>
+                    </div>
+                </div>
+                
+                <div class="header-right">
+                    <!-- Language Selector -->
+                    <div class="language-selector">
+                        <select id="language-select" onchange="changeLanguage()">
+                            <option value="en">English</option>
+                            <option value="hi">हिंदी</option>
+                            <option value="bn">বাংলা</option>
+                            <option value="ta">தமிழ்</option>
+                            <option value="te">తెలుగు</option>
+                            <option value="kn">ಕನ್ನಡ</option>
+                            <option value="mr">मराठी</option>
+                            <option value="bho">भोजपुरी</option>
+                        </select>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    
+                    <!-- Notifications -->
+                    <div class="notification-bell">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </div>
+                    
+                    <!-- Profile Menu -->
+                    <div class="profile-menu" onclick="toggleProfileMenu()">
+                        <div class="profile-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    
+                    <div id="profile-dropdown" class="profile-dropdown hidden">
+                        <a href="#" onclick="showProfile()">
+                            <i class="fas fa-user"></i>
+                            Profile Settings
+                        </a>
+                        <a href="#" onclick="showKYC()">
+                            <i class="fas fa-shield-alt"></i>
+                            KYC Verification
+                        </a>
+                        <a href="#" onclick="showSecurity()">
+                            <i class="fas fa-lock"></i>
+                            Security Settings
+                        </a>
+                        <a href="#" onclick="showNotifications()">
+                            <i class="fas fa-bell"></i>
+                            Notifications
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" onclick="handleLogout()">
+                            <i class="fas fa-sign-out-alt"></i>
+                            Sign Out
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <div class="main-content">
+            <!-- Sidebar Navigation -->
+            <nav class="sidebar">
+                <div class="nav-items">
+                    <a href="#" class="nav-item active" onclick="showDashboard()">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="#" class="nav-item" onclick="showWallets()">
+                        <i class="fas fa-wallet"></i>
+                        <span>My Wallets</span>
+                    </a>
+                    <a href="#" class="nav-item" onclick="showRemittance()">
+                        <i class="fas fa-paper-plane"></i>
+                        <span>Send Money</span>
+                    </a>
+                    <a href="#" class="nav-item" onclick="showInvestments()">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Investments</span>
+                    </a>
+                    <a href="#" class="nav-item" onclick="showInsurance()">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Insurance</span>
+                    </a>
+                    <a href="#" class="nav-item" onclick="showAgents()">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Find Agents</span>
+                    </a>
+                    <a href="#" class="nav-item" onclick="showBills()">
+                        <i class="fas fa-receipt"></i>
+                        <span>Pay Bills</span>
+                    </a>
+                    <a href="#" class="nav-item" onclick="showHistory()">
+                        <i class="fas fa-history"></i>
+                        <span>History</span>
+                    </a>
+                    <a href="#" class="nav-item" onclick="showRewards()">
+                        <i class="fas fa-gift"></i>
+                        <span>Rewards</span>
+                    </a>
+                    <a href="#" class="nav-item admin-only hidden" onclick="showAdmin()">
+                        <i class="fas fa-cog"></i>
+                        <span>Admin Panel</span>
+                    </a>
+                </div>
+            </nav>
+
+            <!-- Content Area -->
+            <main class="content-area" id="content-area">
+                <!-- Dashboard Content -->
+                <div id="dashboard-content" class="page-content active">
+                    <div class="page-header">
+                        <h1>Dashboard</h1>
+                        <p>Welcome to your financial command center</p>
+                    </div>
+                    
+                    <!-- Wallet Overview Cards -->
+                    <div class="wallet-grid">
+                        <div class="wallet-card glass-card primary-wallet">
+                            <div class="wallet-header">
+                                <div class="wallet-icon">
+                                    <i class="fas fa-coins"></i>
+                                </div>
+                                <div class="wallet-info">
+                                    <h3>IndiCoin Balance</h3>
+                                    <p class="wallet-subtitle">Primary Wallet</p>
+                                </div>
+                                <div class="wallet-actions">
+                                    <button class="btn-icon" onclick="showReceiveModal()">
+                                        <i class="fas fa-qrcode"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="wallet-balance">
+                                <span class="balance-amount">₹45,230.50</span>
+                                <span class="balance-currency">INDI</span>
+                            </div>
+                            <div class="wallet-stats">
+                                <div class="stat">
+                                    <span class="stat-label">Today's Change</span>
+                                    <span class="stat-value positive">+₹1,250.30</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-label">Available</span>
+                                    <span class="stat-value">₹45,230.50</span>
+                                </div>
+                            </div>
+                            <div class="wallet-buttons">
+                                <button class="btn btn-primary" onclick="showSendModal()">
+                                    <i class="fas fa-paper-plane"></i>
+                                    Send Money
+                                </button>
+                                <button class="btn btn-secondary" onclick="showReceiveModal()">
+                                    <i class="fas fa-download"></i>
+                                    Receive
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="wallet-card">
+                            <div class="wallet-header">
+                                <div class="wallet-icon">
+                                    <i class="fas fa-rupee-sign"></i>
+                                </div>
+                                <div class="wallet-info">
+                                    <h3>INR Wallet</h3>
+                                    <p class="wallet-subtitle">Fiat Currency</p>
+                                </div>
+                            </div>
+                            <div class="wallet-balance">
+                                <span class="balance-amount">₹12,840</span>
+                                <span class="balance-currency">INR</span>
+                            </div>
+                            <div class="wallet-stats">
+                                <div class="stat">
+                                    <span class="stat-label">UPI Balance</span>
+                                    <span class="stat-value">₹12,840</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="wallet-card">
+                            <div class="wallet-header">
+                                <div class="wallet-icon">
+                                    <i class="fas fa-piggy-bank"></i>
+                                </div>
+                                <div class="wallet-info">
+                                    <h3>Savings Wallet</h3>
+                                    <p class="wallet-subtitle">Goal-Based Savings</p>
+                                </div>
+                            </div>
+                            <div class="wallet-balance">
+                                <span class="balance-amount">₹89,500</span>
+                                <span class="balance-currency">INR</span>
+                            </div>
+                            <div class="wallet-stats">
+                                <div class="stat">
+                                    <span class="stat-label">Goals Active</span>
+                                    <span class="stat-value">3</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="wallet-card">
+                            <div class="wallet-header">
+                                <div class="wallet-icon">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <div class="wallet-info">
+                                    <h3>Insurance Wallet</h3>
+                                    <p class="wallet-subtitle">Protection Fund</p>
+                                </div>
+                            </div>
+                            <div class="wallet-balance">
+                                <span class="balance-amount">₹25,000</span>
+                                <span class="balance-currency">INR</span>
+                            </div>
+                            <div class="wallet-stats">
+                                <div class="stat">
+                                    <span class="stat-label">Coverage</span>
+                                    <span class="stat-value">₹5,00,000</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="wallet-card">
+                            <div class="wallet-header">
+                                <div class="wallet-icon">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <div class="wallet-info">
+                                    <h3>Investment Wallet</h3>
+                                    <p class="wallet-subtitle">Wealth Building</p>
+                                </div>
+                            </div>
+                            <div class="wallet-balance">
+                                <span class="balance-amount">₹1,67,890</span>
+                                <span class="balance-currency">INR</span>
+                            </div>
+                            <div class="wallet-stats">
+                                <div class="stat">
+                                    <span class="stat-label">Returns</span>
+                                    <span class="stat-value positive">+12.5%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="quick-actions">
+                        <h2>Quick Actions</h2>
+                        <div class="actions-grid">
+                            <button class="action-card" onclick="showRemittance()">
+                                <div class="action-icon">
+                                    <i class="fas fa-paper-plane"></i>
+                                </div>
+                                <h3>Send Money</h3>
+                                <p>Transfer to India instantly</p>
+                            </button>
+                            
+                            <button class="action-card" onclick="showInvestments()">
+                                <div class="action-icon">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <h3>Invest</h3>
+                                <p>Grow your wealth</p>
+                            </button>
+                            
+                            <button class="action-card" onclick="showInsurance()">
+                                <div class="action-icon">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <h3>Insurance</h3>
+                                <p>Protect your family</p>
+                            </button>
+                            
+                            <button class="action-card" onclick="showAgents()">
+                                <div class="action-icon">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <h3>Find Agent</h3>
+                                <p>Cash-in/Cash-out</p>
+                            </button>
+                            
+                            <button class="action-card" onclick="showBills()">
+                                <div class="action-icon">
+                                    <i class="fas fa-receipt"></i>
+                                </div>
+                                <h3>Pay Bills</h3>
+                                <p>Electricity, Mobile, DTH</p>
+                            </button>
+                            
+                            <button class="action-card" onclick="showRewards()">
+                                <div class="action-icon">
+                                    <i class="fas fa-gift"></i>
+                                </div>
+                                <h3>Rewards</h3>
+                                <p>Earn & redeem points</p>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="recent-activity">
+                        <div class="section-header">
+                            <h2>Recent Activity</h2>
+                            <a href="#" onclick="showHistory()">View All</a>
+                        </div>
+                        
+                        <div class="activity-list">
+                            <div class="activity-item">
+                                <div class="activity-icon success">
+                                    <i class="fas fa-arrow-down"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <h4>Money Received</h4>
+                                    <p>From Raj Patel • ₹15,000</p>
+                                    <span class="activity-time">2 hours ago</span>
+                                </div>
+                                <div class="activity-amount positive">
+                                    +₹15,000
+                                </div>
+                            </div>
+                            
+                            <div class="activity-item">
+                                <div class="activity-icon pending">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <h4>Investment SIP</h4>
+                                    <p>HDFC Equity Fund • ₹5,000</p>
+                                    <span class="activity-time">Yesterday</span>
+                                </div>
+                                <div class="activity-amount">
+                                    -₹5,000
+                                </div>
+                            </div>
+                            
+                            <div class="activity-item">
+                                <div class="activity-icon success">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <h4>Insurance Premium</h4>
+                                    <p>Health Coverage • ₹1,200</p>
+                                    <span class="activity-time">3 days ago</span>
+                                </div>
+                                <div class="activity-amount">
+                                    -₹1,200
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Other page contents will be loaded dynamically -->
+                <div id="wallets-content" class="page-content hidden">
+                    <!-- Wallets content will be loaded here -->
+                </div>
+                
+                <div id="remittance-content" class="page-content hidden">
+                    <!-- Remittance content will be loaded here -->
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <!-- Send Money Modal -->
+    <div id="send-money-modal" class="modal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h2>Send Money</h2>
+                <button class="modal-close" onclick="closeModal('send-money-modal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="transfer-steps">
+                    <div class="step active">1. Amount</div>
+                    <div class="step">2. Recipient</div>
+                    <div class="step">3. Payment</div>
+                    <div class="step">4. Confirm</div>
+                </div>
+                
+                <!-- Step 1: Amount -->
+                <div class="transfer-step-content" id="step-1">
+                    <div class="form-group">
+                        <label>From Wallet</label>
+                        <select id="from-wallet">
+                            <option value="indicoin">IndiCoin Wallet (₹45,230.50)</option>
+                            <option value="inr">INR Wallet (₹12,840)</option>
+                            <option value="savings">Savings Wallet (₹89,500)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Amount to Send</label>
+                        <div class="amount-input">
+                            <span class="currency">₹</span>
+                            <input type="number" id="send-amount" placeholder="0" onchange="updateTransferDetails()">
+                        </div>
+                        <div class="amount-info">
+                            <span>Available: ₹45,230.50</span>
+                            <button class="btn-link" onclick="setMaxAmount()">Send All</button>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Send to</label>
+                        <div class="recipient-options">
+                            <button class="option-btn active" onclick="selectRecipientType('saved')">
+                                <i class="fas fa-bookmark"></i>
+                                Saved Recipient
+                            </button>
+                            <button class="option-btn" onclick="selectRecipientType('new')">
+                                <i class="fas fa-user-plus"></i>
+                                New Recipient
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Recipient</label>
+                        <select id="saved-recipients">
+                            <option value="">Select saved recipient</option>
+                            <option value="raj">Raj Patel (+91 98765 43210)</option>
+                            <option value="priya">Priya Sharma (+91 87654 32109)</option>
+                            <option value="amit">Amit Kumar (+91 76543 21098)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="transfer-fees">
+                        <div class="fee-item">
+                            <span>Transfer Fee:</span>
+                            <span>₹25.00</span>
+                        </div>
+                        <div class="fee-item">
+                            <span>Exchange Rate:</span>
+                            <span>1 INR = 1 INDI</span>
+                        </div>
+                        <div class="fee-item total">
+                            <span>Total Amount:</span>
+                            <span id="total-amount">₹0.00</span>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-primary btn-full" onclick="nextTransferStep()">
+                        Continue
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/demo-data.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/translations.js"></script>
+</body>
+</html>

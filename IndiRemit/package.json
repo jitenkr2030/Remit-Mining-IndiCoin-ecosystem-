@@ -1,0 +1,59 @@
+{
+  "name": "indiremit",
+  "version": "1.0.0",
+  "description": "IndiRemit - Complete Remittance & Payments Platform Powered by IndiCoin",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "serve": "npx serve -s . -l 8000",
+    "dev": "python -m http.server 8000",
+    "build": "echo 'No build process required for static site'",
+    "test": "echo 'Tests not implemented yet'",
+    "lint": "echo 'Linting not configured yet'",
+    "format": "echo 'Code formatting not configured yet'"
+  },
+  "keywords": [
+    "remittance",
+    "payments",
+    "fintech",
+    "indian-diaspora",
+    "blockchain",
+    "indicoin",
+    "upi",
+    "international-transfer",
+    "multi-language",
+    "india"
+  ],
+  "author": "IndiRemit Team",
+  "license": "MIT",
+  "homepage": "https://indiremit.org",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/indiremit/indiremit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/indiremit/indiremit/issues"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead",
+    "not ie 11"
+  ],
+  "devDependencies": {
+    "serve": "^14.0.0"
+  },
+  "config": {
+    "port": "8000"
+  },
+  "files": [
+    "index.html",
+    "css/",
+    "js/",
+    "assets/",
+    "README.md"
+  ]
+}

@@ -1,0 +1,834 @@
+/* ====================================
+   IndiRemit - Responsive Styles
+   Mobile-First Responsive Design
+   ==================================== */
+
+/* Mobile-First Breakpoints */
+/* 
+  Mobile: 0px - 767px
+  Tablet: 768px - 1023px  
+  Desktop: 1024px+
+*/
+
+/* Mobile Styles (Base) */
+@media (max-width: 767px) {
+  /* Root Variables Override */
+  :root {
+    --space-xs: 6px;
+    --space-sm: 12px;
+    --space-md: 18px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+    --space-xxl: 48px;
+  }
+  
+  /* Typography Scaling */
+  .text-display {
+    font-size: 1.75rem; /* 28px */
+    line-height: 2.25rem; /* 36px */
+  }
+  
+  .text-h1 {
+    font-size: 1.5rem; /* 24px */
+    line-height: 2rem; /* 32px */
+  }
+  
+  .text-h2 {
+    font-size: 1.25rem; /* 20px */
+    line-height: 1.75rem; /* 28px */
+  }
+  
+  /* Header Mobile */
+  .header-content {
+    padding: 0 var(--space-md);
+    height: 70px;
+  }
+  
+  .logo {
+    font-size: 1.25rem;
+  }
+  
+  .logo i {
+    font-size: 1.5rem;
+  }
+  
+  .user-info {
+    display: none;
+  }
+  
+  .language-selector {
+    display: none;
+  }
+  
+  .header-right {
+    gap: var(--space-sm);
+  }
+  
+  .notification-bell {
+    padding: var(--space-xs);
+  }
+  
+  .profile-avatar {
+    width: 36px;
+    height: 36px;
+    font-size: 1rem;
+  }
+  
+  .profile-dropdown {
+    right: var(--space-md);
+    min-width: 180px;
+  }
+  
+  /* Sidebar Mobile */
+  .sidebar {
+    width: 100%;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--neutral-200);
+    padding: var(--space-md) 0;
+  }
+  
+  .nav-items {
+    flex-direction: row;
+    overflow-x: auto;
+    padding: 0 var(--space-md);
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  
+  .nav-items::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .nav-item {
+    flex-shrink: 0;
+    margin-right: var(--space-xs);
+    margin-bottom: 0;
+    padding: var(--space-sm);
+    min-width: 80px;
+    flex-direction: column;
+    gap: var(--space-xs);
+    text-align: center;
+  }
+  
+  .nav-item i {
+    width: auto;
+    margin: 0;
+  }
+  
+  .nav-item span {
+    display: block;
+    font-size: 10px;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  
+  /* Content Area Mobile */
+  .content-area {
+    padding: var(--space-md);
+  }
+  
+  .page-header {
+    margin-bottom: var(--space-lg);
+  }
+  
+  .page-header h1 {
+    font-size: 1.5rem;
+    margin-bottom: var(--space-xs);
+  }
+  
+  /* Wallet Cards Mobile */
+  .wallet-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+    margin-bottom: var(--space-lg);
+  }
+  
+  .wallet-card {
+    padding: var(--space-md);
+  }
+  
+  .wallet-header {
+    margin-bottom: var(--space-md);
+  }
+  
+  .wallet-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 1.25rem;
+  }
+  
+  .wallet-info h3 {
+    font-size: 1rem;
+  }
+  
+  .balance-amount {
+    font-size: 1.5rem;
+  }
+  
+  .wallet-stats {
+    gap: var(--space-md);
+    padding-top: var(--space-sm);
+  }
+  
+  .stat-label {
+    font-size: 12px;
+  }
+  
+  .wallet-buttons {
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+  
+  .wallet-buttons .btn {
+    height: 40px;
+  }
+  
+  /* Quick Actions Mobile */
+  .actions-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-sm);
+  }
+  
+  .action-card {
+    padding: var(--space-md);
+  }
+  
+  .action-icon {
+    width: 50px;
+    height: 50px;
+    font-size: 1.25rem;
+  }
+  
+  .action-card h3 {
+    font-size: 0.875rem;
+  }
+  
+  .action-card p {
+    font-size: 11px;
+  }
+  
+  /* Recent Activity Mobile */
+  .recent-activity {
+    padding: var(--space-md);
+  }
+  
+  .activity-item {
+    padding: var(--space-sm);
+    gap: var(--space-sm);
+  }
+  
+  .activity-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+  }
+  
+  .activity-content h4 {
+    font-size: 0.875rem;
+  }
+  
+  .activity-content p {
+    font-size: 11px;
+  }
+  
+  .activity-amount {
+    font-size: 0.875rem;
+  }
+  
+  /* Modal Mobile */
+  .modal {
+    padding: var(--space-md);
+  }
+  
+  .modal-content {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: var(--space-md);
+    border-radius: var(--radius-sm);
+  }
+  
+  .modal-content.large {
+    max-height: calc(100vh - 2rem);
+  }
+  
+  .modal-header {
+    margin-bottom: var(--space-md);
+    padding-bottom: var(--space-sm);
+  }
+  
+  .modal-header h2 {
+    font-size: 1.25rem;
+  }
+  
+  /* Form Mobile */
+  .form-group {
+    margin-bottom: var(--space-md);
+  }
+  
+  .form-group input,
+  .form-group select {
+    height: 50px;
+    font-size: 16px; /* Prevent zoom on iOS */
+  }
+  
+  .phone-input {
+    height: 50px;
+  }
+  
+  .phone-input .country-code {
+    height: 50px;
+    font-size: 0.875rem;
+  }
+  
+  .phone-input input {
+    height: 50px;
+    font-size: 16px;
+  }
+  
+  /* Button Mobile */
+  .btn {
+    height: 48px;
+    font-size: 0.875rem;
+  }
+  
+  .btn-icon {
+    width: 40px;
+    height: 40px;
+  }
+  
+  /* Transfer Steps Mobile */
+  .transfer-steps {
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    margin-bottom: var(--space-lg);
+  }
+  
+  .step {
+    padding: var(--space-xs) var(--space-sm);
+    font-size: 11px;
+    min-width: 60px;
+  }
+  
+  .transfer-step-content {
+    padding: 0;
+  }
+  
+  /* OTP Mobile */
+  .otp-fields {
+    gap: var(--space-xs);
+    margin-bottom: var(--space-md);
+  }
+  
+  .otp-field {
+    width: 40px;
+    height: 50px;
+    font-size: 1.25rem;
+  }
+  
+  /* Recipient Options Mobile */
+  .recipient-options {
+    grid-template-columns: 1fr;
+    gap: var(--space-sm);
+  }
+  
+  .option-btn {
+    padding: var(--space-sm);
+    font-size: 0.875rem;
+  }
+  
+  /* Data Tables Mobile */
+  .data-table {
+    font-size: 12px;
+  }
+  
+  .data-table th,
+  .data-table td {
+    padding: var(--space-sm);
+  }
+  
+  /* Investment Cards Mobile */
+  .investment-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-sm);
+  }
+  
+  .investment-returns {
+    text-align: left;
+  }
+  
+  .investment-stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-sm);
+  }
+  
+  /* Agent Cards Mobile */
+  .agent-map {
+    height: 250px;
+  }
+  
+  .agent-list {
+    grid-template-columns: 1fr;
+  }
+  
+  .agent-card {
+    padding: var(--space-md);
+  }
+  
+  .agent-info {
+    gap: var(--space-sm);
+  }
+  
+  .agent-avatar {
+    width: 50px;
+    height: 50px;
+    font-size: 1.25rem;
+  }
+  
+  .agent-actions {
+    flex-direction: column;
+  }
+  
+  /* Insurance Cards Mobile */
+  .insurance-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-sm);
+  }
+  
+  .insurance-coverage {
+    text-align: left;
+  }
+  
+  .insurance-details {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-sm);
+  }
+  
+  /* Rewards Mobile */
+  .reward-points h2 {
+    font-size: 2rem;
+  }
+  
+  .reward-points p {
+    font-size: 0.875rem;
+  }
+  
+  .rewards-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .reward-icon {
+    width: 50px;
+    height: 50px;
+    font-size: 1.25rem;
+  }
+  
+  /* Bill Payment Mobile */
+  .bill-category {
+    padding: var(--space-md);
+  }
+  
+  .category-header {
+    gap: var(--space-sm);
+    margin-bottom: var(--space-md);
+  }
+  
+  .category-icon {
+    width: 50px;
+    height: 50px;
+    font-size: 1.25rem;
+  }
+  
+  .bill-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-sm);
+  }
+  
+  .bill-option {
+    padding: var(--space-sm);
+  }
+  
+  .bill-option i {
+    font-size: 1.5rem;
+    margin-bottom: var(--space-xs);
+  }
+  
+  .bill-option h4 {
+    font-size: 0.875rem;
+  }
+  
+  .bill-option p {
+    font-size: 11px;
+  }
+  
+  /* Stats Cards Mobile */
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-md);
+  }
+  
+  .stat-card {
+    padding: var(--space-md);
+  }
+  
+  .stat-icon {
+    width: 50px;
+    height: 50px;
+    font-size: 1.25rem;
+  }
+  
+  .stat-value {
+    font-size: 1.5rem;
+  }
+  
+  /* Charts Mobile */
+  .chart-container {
+    padding: var(--space-md);
+  }
+  
+  .chart-header {
+    flex-direction: column;
+    gap: var(--space-sm);
+    align-items: flex-start;
+    margin-bottom: var(--space-md);
+  }
+  
+  .chart-placeholder {
+    height: 200px;
+  }
+  
+  /* Search Filter Mobile */
+  .search-filter {
+    flex-direction: column;
+    gap: var(--space-sm);
+    align-items: stretch;
+  }
+  
+  .search-box input,
+  .filter-select {
+    height: 48px;
+  }
+  
+  /* KYC Steps Mobile */
+  .kyc-steps {
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+  
+  .kyc-step {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: var(--space-sm);
+  }
+  
+  .kyc-step::after {
+    display: none;
+  }
+  
+  .step-number {
+    width: 36px;
+    height: 36px;
+    font-size: 0.875rem;
+  }
+  
+  .step-label {
+    font-size: 12px;
+  }
+  
+  /* File Upload Mobile */
+  .file-upload {
+    padding: var(--space-lg);
+  }
+  
+  .file-upload i {
+    font-size: 2rem;
+    margin-bottom: var(--space-sm);
+  }
+  
+  .file-upload p {
+    font-size: 0.875rem;
+  }
+  
+  .file-hint {
+    font-size: 11px;
+  }
+}
+
+/* Tablet Styles (768px - 1023px) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  /* Header Tablet */
+  .header-content {
+    padding: 0 var(--space-lg);
+  }
+  
+  .language-selector select {
+    font-size: 14px;
+    padding: 6px var(--space-md);
+    padding-right: var(--space-lg);
+  }
+  
+  /* Sidebar Tablet */
+  .sidebar {
+    width: 240px;
+  }
+  
+  .nav-item {
+    padding: var(--space-sm) var(--space-md);
+    font-size: 0.875rem;
+  }
+  
+  /* Content Area Tablet */
+  .content-area {
+    padding: var(--space-lg);
+  }
+  
+  /* Wallet Cards Tablet */
+  .wallet-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-lg);
+  }
+  
+  /* Quick Actions Tablet */
+  .actions-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  /* Modal Tablet */
+  .modal-content {
+    max-width: 600px;
+  }
+  
+  .modal-content.large {
+    max-width: 700px;
+  }
+  
+  /* Data Tables Tablet */
+  .data-table {
+    font-size: 14px;
+  }
+  
+  .data-table th,
+  .data-table td {
+    padding: var(--space-sm) var(--space-md);
+  }
+  
+  /* Investment Cards Tablet */
+  .investment-stats {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  /* Agent Cards Tablet */
+  .agent-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  /* Insurance Cards Tablet */
+  .insurance-details {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  /* Stats Cards Tablet */
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  /* Bill Payment Tablet */
+  .bill-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Desktop Styles (1024px+) */
+@media (min-width: 1024px) {
+  /* No changes needed as mobile-first approach covers desktop */
+  /* Desktop gets all the default styles defined in main.css and components.css */
+}
+
+/* Large Desktop (1440px+) */
+@media (min-width: 1440px) {
+  .content-area {
+    padding: var(--space-xxl);
+  }
+  
+  .wallet-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .actions-grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  
+  .stats-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Ultra-wide Desktop (1920px+) */
+@media (min-width: 1920px) {
+  .content-area {
+    max-width: 1600px;
+    margin: 0 auto;
+  }
+  
+  .wallet-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Landscape Mobile Adjustments */
+@media (max-width: 767px) and (orientation: landscape) {
+  .header-content {
+    height: 60px;
+  }
+  
+  .main-content {
+    flex-direction: row;
+  }
+  
+  .sidebar {
+    width: 200px;
+    height: auto;
+    border-bottom: none;
+    border-right: 1px solid var(--neutral-200);
+  }
+  
+  .nav-items {
+    flex-direction: column;
+    overflow-y: auto;
+    max-height: calc(100vh - 120px);
+  }
+  
+  .nav-item {
+    flex-direction: row;
+    text-align: left;
+    margin-right: 0;
+    margin-bottom: var(--space-xs);
+  }
+  
+  .nav-item span {
+    display: block;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  
+  .content-area {
+    padding: var(--space-sm);
+  }
+}
+
+/* High DPI Displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  /* Crisp icons and graphics for high DPI displays */
+  .logo i,
+  .wallet-icon,
+  .action-icon {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  .loading-progress {
+    animation: none;
+  }
+  
+  .chart-placeholder::before {
+    animation: none;
+  }
+}
+
+/* Dark Mode Support (Future Enhancement) */
+@media (prefers-color-scheme: dark) {
+  /* Dark mode variables would go here */
+  /* Currently not implemented to maintain consistency with fintech design */
+}
+
+/* Print Styles */
+@media print {
+  .app-header,
+  .sidebar,
+  .quick-actions,
+  .recent-activity {
+    display: none;
+  }
+  
+  .content-area {
+    padding: 0;
+  }
+  
+  .wallet-card,
+  .investment-card,
+  .insurance-card {
+    box-shadow: none;
+    border: 1px solid #ccc;
+  }
+  
+  .page-header {
+    margin-bottom: 1rem;
+  }
+}
+
+/* Touch Device Optimizations */
+@media (hover: none) and (pointer: coarse) {
+  .wallet-card:hover,
+  .action-card:hover,
+  .investment-card:hover,
+  .insurance-card:hover {
+    transform: none;
+    box-shadow: var(--shadow-sm);
+  }
+  
+  .nav-item:hover {
+    background: none;
+    color: inherit;
+  }
+  
+  /* Increase touch targets */
+  .btn,
+  .nav-item,
+  .action-card,
+  .bill-option {
+    min-height: 48px;
+  }
+}
+
+/* Accessibility Enhancements */
+@media (prefers-reduced-motion: no-preference) {
+  /* Smooth scrolling for non-reduced motion users */
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Focus Management for Mobile */
+@media (max-width: 767px) {
+  /* Ensure focus indicators are visible */
+  button:focus,
+  input:focus,
+  select:focus,
+  a:focus {
+    outline: 2px solid var(--primary-500);
+    outline-offset: 2px;
+  }
+  
+  /* Larger tap targets for accessibility */
+  .btn {
+    min-height: 48px;
+  }
+  
+  .nav-item {
+    min-height: 48px;
+  }
+}
